@@ -20,6 +20,7 @@ const TransferSuggestPage: React.FC = () => {
     transferSuggestions,
     storeInventories,
     currentUser,
+    brands,
     submitTransferApplication,
   } = useAppStore();
 
@@ -59,6 +60,16 @@ const TransferSuggestPage: React.FC = () => {
     );
     return brandInventory?.batches || [];
   }, [selectedSuggestion, storeInventories]);
+
+  const selectedBrandPrice = useMemo(() => {
+    if (!selectedSuggestion) return 0;
+    const brand = brands.find((b) => b.id === selectedSuggestion.brandId);
+    return brand?.price || 0;
+  }, [selectedSuggestion, brands]);
+
+  const estimatedTotalAmount = useMemo(() => {
+    return applyQuantity * selectedBrandPrice;
+  }, [applyQuantity, selectedBrandPrice]);
 
   const handleRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -101,6 +112,12 @@ const TransferSuggestPage: React.FC = () => {
     setApplyQuantity(newQty);
   };
 
+  const maxAllowedQuantity = useMemo(() => {
+    if (!selectedSuggestion) return 0;
+    if (!selectedBatch) return selectedSuggestion.maxTransferQuantity;
+    return Math.min(selectedBatch.quantity, selectedSuggestion.maxTransferQuantity);
+  }, [selectedSuggestion, selectedBatch]);
+
   const handleSubmit = async () => {
     if (!selectedSuggestion || !selectedBatch) {
       showToast('请选择批号', 'none');
@@ -112,6 +129,21 @@ const TransferSuggestPage: React.FC = () => {
       return;
     }
 
+    if (applyQuantity > selectedBatch.quantity) {
+      showToast(`不能超过该批号库存(${selectedBatch.quantity}支)`, 'none');
+      return;
+    }
+
+    if (applyQuantity > selectedSuggestion.maxTransferQuantity) {
+      showToast(`不能超过最大可调出数量(${selectedSuggestion.maxTransferQuantity}支)`, 'none');
+      return;
+    }
+
+    if (applyQuantity < selectedSuggestion.minReceiveQuantity) {
+      showToast(`不能少于最小调入数量(${selectedSuggestion.minReceiveQuantity}支)`, 'none');
+      return;
+    }
+
     if (!applyReason.trim()) {
       showToast('请填写调拨原因', 'none');
       return;
@@ -119,7 +151,7 @@ const TransferSuggestPage: React.FC = () => {
 
     const confirmed = await showModal(
       '确认提交',
-      `确认提交调拨申请？\n${selectedSuggestion.brandName} ${selectedSuggestion.spec}\n数量：${applyQuantity}支\n批号：${selectedBatch.batchNo}`
+      `确认提交调拨申请？\n${selectedSuggestion.brandName} ${selectedSuggestion.spec}\n数量：${applyQuantity}支\n单价：${formatMoney(selectedBrandPrice)}\n预计金额：${formatMoney(estimatedTotalAmount)}\n批号：${selectedBatch.batchNo}`
     );
 
     if (!confirmed) return;
@@ -134,7 +166,7 @@ const TransferSuggestPage: React.FC = () => {
       spec: selectedSuggestion.spec,
       batchNo: selectedBatch.batchNo,
       quantity: applyQuantity,
-      unitPrice: 5800,
+      unitPrice: selectedBrandPrice,
       reason: applyReason,
       expireDate: selectedBatch.expireDate,
       daysToExpire: selectedBatch.daysToExpire,
@@ -366,17 +398,15 @@ const TransferSuggestPage: React.FC = () => {
                   className={styles.quantityInput}
                   type='number'
                   value={String(applyQuantity)}
-                  onInput={(e) => setApplyQuantity(Number(e.detail.value) || 0)}
+                  onInput={(e) => {
+                    const val = Math.min(maxAllowedQuantity, Math.max(selectedSuggestion.minReceiveQuantity, Number(e.detail.value) || 0));
+                    setApplyQuantity(val);
+                  }}
                 />
                 <Button
                   className={styles.quantityBtn}
                   onClick={() => adjustQuantity(1)}
-                  disabled={
-                    applyQuantity >=
-                    (selectedBatch
-                      ? Math.min(selectedBatch.quantity, selectedSuggestion.maxTransferQuantity)
-                      : selectedSuggestion.maxTransferQuantity)
-                  }
+                  disabled={applyQuantity >= maxAllowedQuantity}
                 >
                   +
                 </Button>
@@ -384,7 +414,24 @@ const TransferSuggestPage: React.FC = () => {
               <Text className={styles.quantityHint}>
                 建议 {selectedSuggestion.suggestedQuantity} 支，范围 {selectedSuggestion.minReceiveQuantity}~
                 {selectedSuggestion.maxTransferQuantity} 支
+                {selectedBatch && `，该批号库存 ${selectedBatch.quantity} 支`}
               </Text>
+            </View>
+
+            <View className={styles.formSection}>
+              <Text className={styles.formLabel}>价格明细</Text>
+              <View style={{ display: 'flex', justifyContent: 'space-between', padding: '16rpx 0' }}>
+                <Text style={{ fontSize: 28, color: '#595959' }}>单价</Text>
+                <Text style={{ fontSize: 28, color: '#262626', fontWeight: 500 }}>
+                  {formatMoney(selectedBrandPrice)}/支
+                </Text>
+              </View>
+              <View style={{ display: 'flex', justifyContent: 'space-between', padding: '16rpx 0', borderTop: '1rpx solid #f0f0f0' }}>
+                <Text style={{ fontSize: 28, color: '#595959' }}>预计金额</Text>
+                <Text style={{ fontSize: 32, color: '#d48806', fontWeight: 600 }}>
+                  {formatMoney(estimatedTotalAmount)}
+                </Text>
+              </View>
             </View>
 
             <View className={styles.formSection}>

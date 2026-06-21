@@ -36,9 +36,7 @@ const ApprovalPage: React.FC = () => {
   const [refreshing, setRefreshing] = useState(false);
 
   const processedApplications = useMemo(() => {
-    return transferApplications.filter(
-      (app) => app.status !== 'pending' && app.status !== 'approved'
-    );
+    return transferApplications.filter((app) => app.status !== 'pending');
   }, [transferApplications]);
 
   const summary = useMemo(() => {
