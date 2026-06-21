@@ -1,0 +1,602 @@
+@use '@/styles/variables.scss' as *;
+
+.pageContainer {
+  padding: 0;
+  min-height: 100vh;
+  background: $color-bg-page;
+}
+
+.header {
+  background: linear-gradient(135deg, $color-medical 0%, #9254de 100%);
+  padding: $spacing-xl $page-padding $spacing-lg;
+  color: $color-text-white;
+}
+
+.pageTitle {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-sm;
+}
+
+.pageSubtitle {
+  font-size: $font-size-sm;
+  opacity: 0.9;
+}
+
+.statsCard {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-top: $spacing-lg;
+}
+
+.totalSaved {
+  text-align: center;
+  margin-bottom: $spacing-lg;
+  padding-bottom: $spacing-lg;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.savedLabel {
+  font-size: $font-size-sm;
+  opacity: 0.9;
+  margin-bottom: $spacing-xs;
+}
+
+.savedAmount {
+  font-size: 56rpx;
+  font-weight: $font-weight-bold;
+  color: #ffd666;
+}
+
+.savedUnit {
+  font-size: $font-size-md;
+  margin-left: 8rpx;
+  opacity: 0.9;
+}
+
+.statsGrid {
+  display: flex;
+  justify-content: space-between;
+}
+
+.statCol {
+  flex: 1;
+  text-align: center;
+
+  &:not(:last-child) {
+    border-right: 1rpx solid rgba(255, 255, 255, 0.2);
+  }
+}
+
+.statValue {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  margin-bottom: 4rpx;
+}
+
+.statLabel {
+  font-size: $font-size-xs;
+  opacity: 0.9;
+}
+
+.tabSection {
+  display: flex;
+  background: $color-bg-card;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.tabItem {
+  @include button-reset;
+  flex: 1;
+  height: 88rpx;
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  position: relative;
+  transition: all $transition-base;
+
+  &.active {
+    color: $color-medical;
+    font-weight: $font-weight-semibold;
+  }
+
+  &.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60rpx;
+    height: 6rpx;
+    background: $color-medical;
+    border-radius: 3rpx;
+  }
+}
+
+.content {
+  padding: $spacing-md $page-padding;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 120rpx);
+}
+
+.sectionTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.recordCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  overflow: hidden;
+}
+
+.recordHeader {
+  padding: $spacing-lg;
+  padding-bottom: $spacing-md;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.recordTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-sm;
+}
+
+.recordNo {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  font-family: monospace;
+}
+
+.savedTag {
+  @extend .tag;
+  background: rgba(255, 214, 102, 0.2);
+  color: #d48806;
+}
+
+.brandInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.brandName {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.brandSpec {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.transferRoute {
+  display: flex;
+  align-items: center;
+  margin-top: $spacing-md;
+}
+
+.storeNode {
+  flex: 1;
+}
+
+.storeLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-bottom: 4rpx;
+}
+
+.storeName {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  @include text-ellipsis;
+}
+
+.transferArrow {
+  width: 80rpx;
+  text-align: center;
+  color: $color-medical;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+}
+
+.recordBody {
+  padding: $spacing-md $spacing-lg;
+}
+
+.recordInfoGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm 0;
+}
+
+.recordInfoItem {
+  width: 50%;
+  display: flex;
+  justify-content: space-between;
+  padding-right: $spacing-sm;
+  box-sizing: border-box;
+}
+
+.recordInfoLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.recordInfoValue {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.expireTag {
+  @extend .tag;
+}
+
+.recordFooter {
+  padding: $spacing-md $spacing-lg;
+  border-top: 1rpx solid $color-divider;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.completeTime {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.savedAmountSmall {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: #d48806;
+}
+
+.riskCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  overflow: hidden;
+}
+
+.riskHeader {
+  padding: $spacing-lg;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.riskStoreInfo {
+  flex: 1;
+}
+
+.riskStoreName {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 4rpx;
+}
+
+.riskCity {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.riskLevelTag {
+  @extend .tag;
+  flex-shrink: 0;
+  margin-left: $spacing-sm;
+}
+
+.riskBody {
+  padding: 0 $spacing-lg $spacing-lg;
+}
+
+.riskStatsRow {
+  display: flex;
+  background: $color-bg-hover;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.riskStatCol {
+  flex: 1;
+  text-align: center;
+
+  &:not(:last-child) {
+    border-right: 1rpx solid $color-border;
+  }
+}
+
+.riskStatValue {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  margin-bottom: 4rpx;
+}
+
+.riskStatLabel {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.expire30 {
+  color: $color-expire-30;
+}
+
+.expire60 {
+  color: $color-expire-60;
+}
+
+.expire90 {
+  color: $color-expire-90;
+}
+
+.lossWarning {
+  background: rgba(255, 77, 79, 0.1);
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.lossText {
+  font-size: $font-size-sm;
+  color: $color-error;
+}
+
+.lossAmount {
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-md;
+}
+
+.changeIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4rpx;
+  font-size: $font-size-xs;
+  margin-left: $spacing-sm;
+
+  &.up {
+    color: $color-error;
+  }
+
+  &.down {
+    color: $color-success;
+  }
+}
+
+.topBrandsTitle {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  margin-bottom: $spacing-sm;
+}
+
+.brandItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-sm 0;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.brandItemName {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+}
+
+.brandItemExpire {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.expireMiniTag {
+  font-size: $font-size-xs;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-sm;
+}
+
+.expireMiniTag30 {
+  background: rgba(255, 77, 79, 0.1);
+  color: $color-expire-30;
+}
+
+.expireMiniTag60 {
+  background: rgba(250, 173, 20, 0.1);
+  color: $color-expire-60;
+}
+
+.statsSummaryCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.weekRange {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-md;
+}
+
+.overviewGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.overviewItem {
+  width: calc(50% - #{$spacing-xs});
+  background: $color-bg-hover;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  text-align: center;
+}
+
+.overviewValue {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-medical;
+  margin-bottom: 4rpx;
+}
+
+.overviewValue.warn {
+  color: $color-error;
+}
+
+.overviewLabel {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.chartSection {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.chartTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.barChart {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.barItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.barLabel {
+  width: 120rpx;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  flex-shrink: 0;
+}
+
+.barTrack {
+  flex: 1;
+  height: 32rpx;
+  background: $color-bg-hover;
+  border-radius: $radius-sm;
+  overflow: hidden;
+  position: relative;
+}
+
+.barFill {
+  height: 100%;
+  background: linear-gradient(90deg, $color-medical 0%, #9254de 100%);
+  border-radius: $radius-sm;
+  transition: width $transition-base;
+}
+
+.barValue {
+  width: 80rpx;
+  text-align: right;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  flex-shrink: 0;
+}
+
+.cityStatsSection {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.cityTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cityTableHead {
+  border-bottom: 2rpx solid $color-divider;
+}
+
+.cityTableCell {
+  padding: $spacing-sm 0;
+  font-size: $font-size-sm;
+  text-align: center;
+}
+
+.cityTableCell.head {
+  font-weight: $font-weight-semibold;
+  color: $color-text-secondary;
+}
+
+.cityTableCell.city {
+  text-align: left;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.cityTableCell.saved {
+  color: #d48806;
+  font-weight: $font-weight-semibold;
+}
+
+.cityTableRow {
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.emptyState {
+  padding: 120rpx 0;
+  text-align: center;
+  color: $color-text-tertiary;
+}
+
+.emptyText {
+  font-size: $font-size-md;
+  margin-top: $spacing-md;
+}
+
+.pushBanner {
+  background: linear-gradient(135deg, $color-primary 0%, $color-medical 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  color: $color-text-white;
+}
+
+.pushTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-sm;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.pushDesc {
+  font-size: $font-size-sm;
+  opacity: 0.9;
+  line-height: 1.6;
+}
